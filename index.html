@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Operativo V4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        plomo: '#2d3436',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.3s ease; }
+        
+        .dark body { background-color: #121212 !important; color: #e5e7eb !important; }
+        .mode-plomo { background-color: #374151 !important; color: #f3f4f6 !important; }
+        .mode-sepia { background-color: #f4ecd8 !important; color: #5b4636 !important; }
+
+        /* Nombres centrados en todos los dispositivos */
+        .shortcut-card {
+            @apply flex flex-col p-2 rounded-2xl transition-all duration-200 cursor-pointer w-full
+                   items-center text-center;
+        }
+        .shortcut-card:hover { @apply bg-black/5 dark:bg-white/5; }
+
+        .icon-wrapper {
+            @apply flex items-center justify-center rounded-2xl mb-2 overflow-hidden bg-transparent;
+            width: 80px;
+            height: 80px;
+        }
+        
+        .light .icon-wrapper, .dark .icon-wrapper { 
+            @apply bg-white dark:bg-zinc-800 shadow-sm border border-gray-100 dark:border-zinc-700; 
+        }
+
+        .user-avatar {
+            @apply w-8 h-8 rounded-full border-2 border-white dark:border-zinc-700 shadow-sm object-cover -ml-2 first:ml-0;
+        }
+
+        section { @apply mb-8 md:mb-0 md:flex-1; }
+
+        /* Estilos para el Modal */
+        #emailModal { transition: opacity 0.2s ease; }
+    </style>
+</head>
+<body id="mainBody" class="bg-gray-50 text-gray-800 min-h-screen pb-10 light">
+
+    <!-- BARRA SUPERIOR -->
+    <nav class="sticky top-0 z-50 bg-inherit border-b border-gray-200/50 dark:border-zinc-800 px-6 py-3 flex justify-between items-center backdrop-blur-md">
+        <div class="flex items-center gap-4">
+            <div class="flex items-center">
+                <img src="https://i.pravatar.cc/100?u=1" class="user-avatar" alt="u1">
+                <img src="https://i.pravatar.cc/100?u=2" class="user-avatar" alt="u2">
+                <img src="https://i.pravatar.cc/100?u=3" class="user-avatar" alt="u3">
+                <img src="https://i.pravatar.cc/100?u=4" class="user-avatar" alt="u4">
+                <img src="https://i.pravatar.cc/100?u=5" class="user-avatar" alt="u5">
+                <img src="https://i.pravatar.cc/100?u=6" class="user-avatar" alt="u6">
+                <img src="https://i.pravatar.cc/100?u=7" class="user-avatar" alt="u7">
+            </div>
+            <span class="text-[10px] font-black uppercase tracking-widest opacity-40 hidden sm:block">Panel Operativo V4.0</span>
+        </div>
+        
+        <div class="flex gap-3">
+            <button onclick="setTheme('light')" class="text-[9px] font-bold px-2 py-1 rounded bg-white shadow-sm border border-gray-200">CLARO</button>
+            <button onclick="setTheme('plomo')" class="text-[9px] font-bold px-2 py-1 rounded bg-gray-400 text-white">PLOMO</button>
+            <button onclick="setTheme('dark')" class="text-[9px] font-bold px-2 py-1 rounded bg-zinc-800 text-white">OSCURO</button>
+            <button onclick="setTheme('sepia')" class="text-[9px] font-bold px-2 py-1 rounded bg-[#eaddc0]">LECTURA</button>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-6 mt-10 flex flex-col md:flex-row gap-12">
+        
+        <!-- JNE -->
+        <section>
+            <h2 class="text-[11px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-6 text-center">JNE Institucional</h2>
+            <div class="grid grid-cols-3 md:flex md:flex-col gap-4">
+                <a href="https://sircjee.jne.gob.pe/" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://sircjee.jne.gob.pe/Resources/images/portada.jpg" class="w-full h-full object-cover rounded-xl"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">SIRCJEE</span>
+                </a>
+                <a href="https://sites.jne.gob.pe/logindnfpe" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/bq43rzf/Captura-de-pantalla-2026-05-03-234205.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">SIPE</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- CONSULTAS -->
+        <section>
+            <h2 class="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 text-center">Consultas</h2>
+            <div class="grid grid-cols-3 md:flex md:flex-col gap-4">
+                <a href="https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/sJRJcgnN/2d06700782b8e3f36dd7e4f75136a8fa-icon-1.webp" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">RUC</span>
+                </a>
+                <a href="https://sroppublico.jne.gob.pe/Consulta/Afiliado" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/RfJ72Tr/Adobe-Express-file.jpg" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">SROP</span>
+                </a>                
+                <a href="https://multas.jne.gob.pe/login" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://multas.jne.gob.pe/assets/images/sinmultas.svg" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Multas</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SUNAT -->
+        <section>
+            <h2 class="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-6 text-center">SUNAT SOL</h2>
+            <div class="grid grid-cols-3 md:flex md:flex-col gap-4">
+                <a href="https://e-consulta.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/G3JxVY7t/Captura-de-pantalla-2026-05-03-235551.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Valida RxH</span>
+                </a>
+                <a href="https://ww1.sunat.gob.pe/xssecurity/SignOnVerification.htm?signonForwardAction=https%3A%2F%2Fww1.sunat.gob.pe%2Fol-ti-itrheemision%2Femisionrhe.do" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://ww1.sunat.gob.pe/a/imagenes/login31/usuario_clavesol.gif" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Emisión RHE</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- PERSONAL -->
+        <section>
+            <h2 class="text-[11px] font-black text-emerald-600 uppercase tracking-widest mb-6 text-center">Personal</h2>
+            <div class="grid grid-cols-3 md:flex md:flex-col gap-4">
+                <a href="https://docs.google.com/spreadsheets/d/1bRqd7t8CqlutPwWZ9yZ9U-Vxde-da5DA/edit?usp=sharing" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://cdn-icons-png.flaticon.com/512/762/762677.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Informe</span>
+                </a>                
+                <a href="https://docs.google.com/spreadsheets/d/1Yb7ERxLjquqgOaCN7u3Pghg_DKv4UUAz/edit?usp=sharing" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://cdn-icons-png.flaticon.com/512/7211/7211478.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Datos</span>
+                </a>
+                <!-- Icono de Correos con Modal -->
+                <button onclick="toggleModal(true)" class="shortcut-card">
+                    <div class="icon-wrapper text-6xl">📧</div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Correos</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- LEGALES -->
+        <section>
+            <h2 class="text-[11px] font-black text-red-500 uppercase tracking-widest mb-6 text-center">Legales</h2>
+            <div class="grid grid-cols-3 md:flex md:flex-col gap-4">
+                <a href="https://redam.pj.gob.pe/redam/#/" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/Z7381rb/Captura-de-pantalla-2026-05-04-000016.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">REDAM</span>
+                </a>
+                <a href="https://redjum.pj.gob.pe/redjum/#/" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/QFLHyWYB/Captura-de-pantalla-2026-05-04-000418.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">REDJUM</span>
+                </a>
+                <a href="https://www.sanciones.gob.pe/rnssc/#/transparencia/consulta" target="_blank" class="shortcut-card">
+                    <div class="icon-wrapper"><img src="https://i.ibb.co/cXxC5ZkN/Captura-de-pantalla-2026-05-04-001134.png" class="w-full h-full object-contain"></div>
+                    <span class="text-[10px] font-bold opacity-80 uppercase">Sanciones</span>
+                </a> 
+            </div>
+        </section>
+    </main>
+
+    <!-- VENTANA EMERGENTE (MODAL) -->
+<div id="emailModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border border-gray-200 dark:border-zinc-800">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xs font-black uppercase tracking-tighter opacity-50">Copiar Correos</h3>
+                <button onclick="toggleModal(false)" class="w-full h-full object-contain">×</button>
+            </div>
+            
+            <div class="space-y-5">
+                <!-- Grupo Correo 1 -->
+                <div>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1 ml-1">Para Recivos x Honorario y postulaciones</p>
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-gray-100 dark:border-zinc-800">
+                        <span class="text-xs font-semibold truncate mr-2" id="mail1">jeelimaestedos@gmail.com</span>
+                        <button onclick="copyText('mail1')" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors flex-shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6a2 2 0 002-2V7a2 2 0 00-2-2h-6a2 2 0 00-2 2zM8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grupo Correo 2 -->
+                <div>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1 ml-1">Datos del personal</p>
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-gray-100 dark:border-zinc-800">
+                        <span class="text-xs font-semibold truncate mr-2" id="mail2">jeelimaeste2eg2026@gmail.com</span>
+                        <button onclick="copyText('mail2')" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors flex-shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6a2 2 0 002-2V7a2 2 0 00-2-2h-6a2 2 0 00-2 2zM8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 dark:bg-zinc-800/30 p-4 text-center">
+            <p class="text-[9px] uppercase tracking-widest font-bold opacity-30">Panel V4.0 - 2026</p>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Cambiar Temas
+        function setTheme(mode) {
+            const body = document.getElementById('mainBody');
+            const root = document.documentElement;
+            body.classList.remove('dark', 'mode-sepia', 'mode-plomo', 'light');
+            root.classList.remove('dark', 'mode-sepia', 'mode-plomo');
+
+            if (mode === 'dark') {
+                root.classList.add('dark');
+                body.classList.add('dark');
+            } else if (mode === 'sepia') {
+                body.classList.add('mode-sepia');
+            } else if (mode === 'plomo') {
+                body.classList.add('mode-plomo');
+            } else {
+                body.classList.add('light');
+            }
+        }
+
+        // Control del Modal
+        function toggleModal(show) {
+            const modal = document.getElementById('emailModal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Funcionalidad de Copiar
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copiado: ' + text);
+            });
+        }
+
+        // Cerrar modal al hacer clic fuera de él
+        window.onclick = function(event) {
+            const modal = document.getElementById('emailModal');
+            if (event.target == modal) {
+                toggleModal(false);
+            }
+        }
+    </script>
+</body>
+</html>
